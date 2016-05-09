@@ -2,15 +2,18 @@
 
 ### Tags
 
-* *pica-23* The distribution
-* *pica-23-image* Has the packages for images
-* *pica-23* The distribution with .fc23_1 dist tag, for rebuilds
-* *pica-23-pidora* Inherits from Pidora. Not used anymore
+* *f24* The distribution, version 24
+* *f24-image* Has the packages for version 24 images
+* *f23* The distribution, version 23
+* *f23-image* Has the packages for version 23 images
+* *f23_1* The distribution with .fc23_1 dist tag, for rebuilds
+* *f23-pidora* Inherits from Pidora. Not used anymore
 
 ### Targets
 
-* *pica-23* Build
-* *pica-23_1* Rebuilds
+* *f24* Version 24 builds
+* *f23* Version 23 builds
+* *f23_1* Version 23 rebuilds
 
 ### Spinning the images
 
@@ -28,3 +31,6 @@ Currently it's 4 x Banana Pi M3, 3 x IFC 6410 Dragonboard, a Novena Laptop, a Cu
     pignus-koji add-tag f24 --parent=f23  --arches=armv6hl
     pignus-koji add-target f24-candidate f24 f24
     pignus-koji add-target f24 f24 f24
+    pignus-koji regen-repo f24
+    pignus-koji add-tag f24-image --parent=f23  --arches=armv6hl
+    pignus-koji add-tag-inheritance --priority=10 --noconfig f24-image f23-image
