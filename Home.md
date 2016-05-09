@@ -22,3 +22,9 @@
 Hosted in [Brno Hackerspace](https://base48.cz/) premises.
 
 Currently it's 4 x Banana Pi M3, 3 x IFC 6410 Dragonboard, a Novena Laptop, a CubieBoard, a Pandaboard, a BeagleBone Black and one Raspberry Pi 2: http://koji.base48.cz/koji/hosts
+
+## Setting up build system for a new version
+
+    pignus-koji add-tag f24 --parent=f23  --arches=armv6hl
+    pignus-koji add-target f24-candidate f24 f24
+    pignus-koji add-target f24 f24 f24
