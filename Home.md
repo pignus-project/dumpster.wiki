@@ -26,11 +26,24 @@ Hosted in [Brno Hackerspace](https://base48.cz/) premises.
 
 Currently it's 4 x Banana Pi M3, 3 x IFC 6410 Dragonboard, a Novena Laptop, a CubieBoard, a Pandaboard, a BeagleBone Black and one Raspberry Pi 2: http://koji.base48.cz/koji/hosts
 
-## Setting up build system for a new version
+## Building a new version
+
+### Set up build system
 
     pignus-koji add-tag f24 --parent=f23  --arches=armv6hl
     pignus-koji add-target f24-candidate f24 f24
     pignus-koji add-target f24 f24 f24
-    pignus-koji regen-repo f24
     pignus-koji add-tag f24-image --parent=f23  --arches=armv6hl
     pignus-koji add-tag-inheritance --priority=10 --noconfig f24-image f23-image
+    pignus-koji regen-repo f24
+
+### Update some essential tooling
+
+ * Update and build pignus-repos
+ * Update and build pignus-release, adding mash configuration for the new release
+
+### Install the new mash configuration and enable composes
+
+    scp pignus-release/pignus-*.base48.mash root@koji.base48.cz:/etc/mash/
+    ssh root@koji.base48.cz systemctl enable compose-pignus@24.timer
+    ssh root@koji.base48.cz systemctl start compose-pignus@24.timer
