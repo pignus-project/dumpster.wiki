@@ -37,6 +37,14 @@ Currently it's 4 x Banana Pi M3, 3 x IFC 6410 Dragonboard, a Novena Laptop, a Cu
     pignus-koji add-tag-inheritance --priority=10 --noconfig f24-image f23-image
     pignus-koji regen-repo f24
 
+    pignus-koji remove-tag-inheritance rawhide f23
+    pignus-koji add-tag-inheritance rawhide f24
+    pignus-koji remove-tag-inheritance rawhide-image f23
+    pignus-koji add-tag-inheritance rawhide-image f24
+    pignus-koji remove-tag-inheritance rawhide-image f23-image
+    pignus-koji add-tag-inheritance --priority=10 --noconfig rawhide-image f24-image
+
+
 ### Update some essential tooling
 
  * Update and build pignus-repos
