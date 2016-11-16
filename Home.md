@@ -50,6 +50,18 @@ Currently it's 4 x Banana Pi M3, 3 x IFC 6410 Dragonboard, a Novena Laptop, a Cu
  * Update and build pignus-repos
  * Update and build pignus-release, adding mash configuration for the new release
 
+### Sync the groups
+
+Requires some manual checking, blocking obsolete packages:
+
+    koji show-groups --comps f25 >f25.xml
+    sed 's/fedora-release/pignus-release/g;s/fedora-logos/generic-logos/g' -i f25.xml
+    pignus-koji import-comps f25.xml f25
+    pignus-koji show-groups --comps f25 >pignus-f25.xml
+    diff f25.xml pignus-f25.xml
+
+Also the upstream comps.xml needs to be synced with the -image tag's groups. Somehow.
+
 ### Install the new mash configuration and enable composes
 
     scp pignus-release/pignus-*.base48.mash root@koji.base48.cz:/etc/mash/
